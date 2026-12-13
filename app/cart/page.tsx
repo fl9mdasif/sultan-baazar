@@ -222,7 +222,7 @@ function CartLayout({
                 <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
                         <Link href="/shop" className="inline-flex items-center text-sm font-semibold text-[#B5451B] hover:gap-2 transition-all gap-1 mb-4">
-                            <ChevronLeft className="w-4 h-4" /> Back to Products
+                            {/* <ChevronLeft className="w-4 h-4" /> Back to Products */}
                         </Link>
                         <h1 className="text-4xl font-extrabold text-gray-900 leading-tight">Shopping <span style={{ color: "#B5451B" }}>Cart</span></h1>
                         <p className="text-gray-500 font-medium">{items.length} items waiting for you</p>

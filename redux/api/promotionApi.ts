@@ -8,5 +8,6 @@ const api = baseApi.injectEndpoints({ endpoints: (build) => ({
   updatePromotion: build.mutation<Promotion, { id: string; data: Partial<PromotionInput> }>({ query: ({ id, data }) => ({ url: `/promotions/${id}`, method: "PATCH", data }), invalidatesTags: [tagTypes.promotions] }),
   deletePromotion: build.mutation<Promotion, string>({ query: (id) => ({ url: `/promotions/${id}`, method: "DELETE" }), invalidatesTags: [tagTypes.promotions] }),
   validatePromotion: build.mutation<{ discount: number }, { code: string; subtotal: number }>({ query: (data) => ({ url: "/promotions/validate", method: "POST", data }) }),
+  previewPromotion: build.mutation<{ discount: number }, { code: string; subtotal: number }>({ query: (data) => ({ url: "/promotions/preview", method: "POST", data }) }),
 }) });
-export const { useGetPromotionsQuery, useCreatePromotionMutation, useUpdatePromotionMutation, useDeletePromotionMutation, useValidatePromotionMutation } = api;
+export const { useGetPromotionsQuery, useCreatePromotionMutation, useUpdatePromotionMutation, useDeletePromotionMutation, useValidatePromotionMutation, usePreviewPromotionMutation } = api;

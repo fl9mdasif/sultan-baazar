@@ -4,7 +4,7 @@ import Navbar from "@/components/shared/Navbar";
 import BottomNav from "@/components/shared/BottomNav";
 import Footer from "@/components/shared/Footer";
 import StoreProvider from "@/redux/StoreProvider";
-import { Toaster } from "sonner";
+import { ResponsiveToaster } from "@/components/shared/ResponsiveToaster";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://sultanbaazar.com"),
@@ -86,7 +86,7 @@ export default function RootLayout({
           <main className="pb-20 md:pb-0">{children}</main>
           <Footer />
           <BottomNav />
-          <Toaster position="bottom-right" richColors />
+          <ResponsiveToaster />
         </StoreProvider>
       </body>
     </html>
