@@ -14,10 +14,10 @@ export default function MobileSearch() {
     };
 
     return (
-        <div className="md:hidden flex gap-2.5 pt-3 pb-1">
+        <div className="md:hidden flex gap-2 pt-2 pb-1">
             <form
                 onSubmit={handleSubmit}
-                className="flex-1 flex items-center gap-2.5 bg-white rounded-full px-4 py-3"
+                className="flex-1 flex items-center gap-2.5 bg-white rounded-full px-4 py-2.5"
                 style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.07)" }}
             >
                 <Search className="w-4 h-4 flex-shrink-0" style={{ color: "#B5451B" }} />

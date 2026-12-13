@@ -22,7 +22,7 @@ import Image from "next/image";
 
 
 
-const emptyVariant = (): TVariant => ({ name: "", sku: "", price: 0, stock: 0, isAvailable: true });
+const emptyVariant = (): TVariant => ({ name: "", sku: "", price: 0, stock: 0, weightUnit: "gm", isAvailable: true });
 
 type ProductForm = { name: string; slug: string; description: string; category: string; thumbnail: string; tags: string; status: "active" | "draft" | "archived"; variants: TVariant[] };
 

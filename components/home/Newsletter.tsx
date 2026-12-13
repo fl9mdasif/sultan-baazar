@@ -49,15 +49,15 @@ export default function Newsletter() {
                         <h2 className="font-bengali text-2xl lg:text-3xl font-bold text-gray-900 mb-2">
                             অফার ও নতুন পণ্যের আপডেট পান
                         </h2>
-                        <p className="text-gray-600 mb-1">
-                            Subscribe and get{" "}
+                        <p className="text-gray-600 mb-1 truncate">
+                            সাবস্ক্রাইব করুন, প্রথম অর্ডারে{" "}
                             <span className="font-bold" style={{ color: "#B5451B" }}>
-                                10% off
+                                ১০% ছাড়
                             </span>{" "}
-                            your first order
+                            পান
                         </p>
-                        <p className="text-sm text-gray-400 mb-8">
-                            No spam. Unsubscribe anytime.
+                        <p className="text-sm text-gray-400 mb-8 truncate">
+                            কোনো স্প্যাম নয়, যেকোনো সময় আনসাবস্ক্রাইব করুন।
                         </p>
 
                         {subscribed ? (
@@ -67,7 +67,7 @@ export default function Newsletter() {
                             >
                                 <CheckCircle className="w-5 h-5 flex-shrink-0" style={{ color: "var(--brand-primary)" }} aria-hidden="true" />
                                 <p className="font-semibold" style={{ color: "var(--brand-primary)" }}>
-                                    Subscribed! Check your inbox for your discount code.
+                                    সাবস্ক্রাইব সম্পন্ন! ডিসকাউন্ট কোড ইনবক্সে পাঠানো হয়েছে।
                                 </p>
                             </div>
                         ) : (

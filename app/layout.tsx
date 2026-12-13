@@ -9,14 +9,14 @@ import { Toaster } from "sonner";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://sultanbaazar.com"),
   title: {
-    default: "Sultan Baazar — সুলতান বাজার | রান্নাঘরের বিশ্বস্ত সঙ্গী",
-    template: "%s | Sultan Bazar"
+    default: "সুলতান বাজার — রান্নাঘরের বিশ্বস্ত সঙ্গী",
+    template: "%s | সুলতান বাজার"
   },
-  description: "সুলতান বাজার থেকে ১০০% প্রাকৃতিক মশলা, খাঁটি তেল এবং রান্নার প্রয়োজনীয় পণ্য কিনুন। স্বাদে খাঁটি, মানে নিখুঁত। 100% Natural Spices, Oils & Cooking Essentials from Sultan Bazar.",
+  description: "সুলতান বাজার থেকে ১০০% প্রাকৃতিক মশলা, খাঁটি তেল এবং রান্নার প্রয়োজনীয় পণ্য কিনুন। স্বাদে খাঁটি, মানে নিখুঁত — সারা বাংলাদেশে দ্রুত হোম ডেলিভারি।",
   keywords: [
-    "Sultan Bazar", "সুলতান বাজার", "প্রাকৃতিক মশলা", "Natural Spices", 
-    "খাঁটি সরিষার তেল", "Mustard Oil", "রান্নার উপকরণ", "Cooking Essentials", 
-    "Pure Food Bangladesh", "Organic Food Dhaka", "ASR Global Trade"
+    "সুলতান বাজার", "Sultan Bazar", "প্রাকৃতিক মশলা", "খাঁটি মশলা", 
+    "খাঁটি সরিষার তেল", "রান্নার উপকরণ", "অনলাইন বাজার", 
+    "খাঁটি খাবার বাংলাদেশ", "ঢাকায় অনলাইন গ্রোসারি", "এএসআর গ্লোবাল ট্রেড"
   ],
   authors: [{ name: "Sultan Bazar" }],
   creator: "Sultan Baazar",
@@ -27,16 +27,16 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "Sultan Baazar — রান্নাঘরের বিশ্বস্ত সঙ্গী",
+    title: "সুলতান বাজার — রান্নাঘরের বিশ্বস্ত সঙ্গী",
     description: "১০০% প্রাকৃতিক মশলা, খাঁটি তেল এবং রান্নার প্রয়োজনীয় পণ্য। স্বাদে খাঁটি, মানে নিখুঁত।",
     url: "https://sultanbaazar.com",
-    siteName: "Sultan Bazar",
+    siteName: "সুলতান বাজার",
     images: [
       {
         url: "/assets/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Sultan Bazar — সুলতান বাজার | রান্নাঘরের বিশ্বস্ত সঙ্গী",
+        alt: "সুলতান বাজার — রান্নাঘরের বিশ্বস্ত সঙ্গী",
       },
     ],
     locale: "bn_BD",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sultan Baazar — রান্নাঘরের বিশ্বস্ত সঙ্গী",
+    title: "সুলতান বাজার — রান্নাঘরের বিশ্বস্ত সঙ্গী",
     description: "১০০% প্রাকৃতিক মশলা, খাঁটি তেল এবং রান্নার প্রয়োজনীয় পণ্য। স্বাদে খাঁটি, মানে নিখুঁত।",
     images: ["/assets/og-image.jpg"],
   },

@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useState, useMemo, Suspense, type Dispatch, type SetStateAction } from "react";
-import { Search, SlidersHorizontal, X, ChevronDown, ChevronUp, ShoppingCart, Heart, Star, Filter, Loader2 } from "lucide-react";
+import { Search, SlidersHorizontal, X, ChevronDown, ChevronUp, Filter } from "lucide-react";
 import { ProductCardSkeleton } from "@/components/shared/skeletons";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -10,14 +10,8 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/s
 import { useGetAllProductsQuery } from "@/redux/api/productApi";
 import { useGetAllCategoriesQuery } from "@/redux/api/categoryApi";
 import { TProduct, TCategory } from "@/types/common";
-import Link from "next/link";
-import Image from "next/image";
-import { useAddToCartMutation } from "@/redux/api/cartApi";
-import { toast } from "sonner";
 import { useRouter, useSearchParams } from "next/navigation";
-import { isLoggedIn } from "@/services/auth.services";
-import { useAppDispatch } from "@/redux/hooks";
-import { addItemToLocalCart } from "@/redux/features/localCartSlice";
+import ProductCard from "@/components/shared/ProductCard";
 
 const SORT_OPTIONS = [
     { label: "Newest", value: "-createdAt" },
@@ -28,143 +22,6 @@ const SORT_OPTIONS = [
 ];
 
 const ITEMS_PER_PAGE = 12;
-
-function Stars({ rating }: { rating: number }) {
-    return (
-        <div className="flex items-center gap-px">
-            {[1, 2, 3, 4, 5].map((i) => (
-                <Star key={i} className="w-3.5 h-3.5"
-                    fill={i <= Math.round(rating) ? "#D4860A" : "none"}
-                    stroke={i <= Math.round(rating) ? "#D4860A" : "#ccc"} />
-            ))}
-        </div>
-    );
-}
-
-// ── Single product card ───────────────────────────────────────────────────────
-function ProductCard({ p }: { p: TProduct }) {
-    const [wished, setWished] = useState(false);
-    const [addToCart, { isLoading: isAdding }] = useAddToCartMutation();
-    const [localAdding, setLocalAdding] = useState(false);
-    const dispatch = useAppDispatch();
-
-    const variant = p.variants?.[0];
-    if (!variant) return null;
-
-    const price = variant.discountPrice ?? variant.price;
-    const originalPrice = variant.price;
-    const hasDiscount = !!variant.discountPrice;
-    const discount = hasDiscount
-        ? Math.round(((originalPrice - (variant.discountPrice ?? 0)) / originalPrice) * 100)
-        : 0;
-
-    const inStock = (variant.isAvailable ?? true) && variant.stock > 0;
-
-    const handleAddToCart = async (e: React.MouseEvent) => {
-        e.preventDefault();
-        e.stopPropagation();
-
-        if (!isLoggedIn()) {
-            // Guest: save to localStorage cart
-            setLocalAdding(true);
-            dispatch(addItemToLocalCart({ product: p, variant, quantity: 1 }));
-            toast.success(`${p.name} added to cart!`);
-            setTimeout(() => setLocalAdding(false), 600);
-            return;
-        }
-
-        try {
-            await addToCart({
-                productId: p._id,
-                variantId: variant._id,
-                quantity: 1
-            }).unwrap();
-            toast.success(`${p.name} added to cart!`);
-        } catch (error: unknown) {
-            const message = typeof error === "object" && error !== null && "data" in error
-                ? (error as { data?: { message?: string } }).data?.message
-                : undefined;
-            toast.error(message || "Failed to add to cart");
-        }
-    };
-
-    const adding = isAdding || localAdding;
-
-    return (
-        <Link href={`/shop/${p._id}`}>
-            <div className="hover-lift bg-white rounded-2xl overflow-hidden border flex flex-col group h-full cursor-pointer"
-                style={{ border: "1.5px solid #F0E6D3" }}>
-                {/* Image */}
-                <div className="relative aspect-square from-amber-50 to-orange-50 flex items-center justify-center overflow-hidden">
-                    {p.thumbnail ? (
-                        <Image
-                            src={p.thumbnail}
-                            alt={p.name}
-                            fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-110"
-                        />
-                    ) : (
-                        <span className="text-6xl md:text-7xl transition-transform duration-300 group-hover:scale-110">
-                            📦
-                        </span>
-                    )}
-
-                    {/* Wishlist */}
-                    <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); setWished(!wished); }}
-                        className="absolute top-2 right-2 z-10 w-7 h-7 bg-white rounded-full shadow flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
-                        <Heart className="w-3.5 h-3.5" fill={wished ? "#B5451B" : "none"} stroke={wished ? "#B5451B" : "#9ca3af"} />
-                    </button>
-                    {p.isFeatured && (
-                        <span className="absolute top-2 left-2 z-10 text-[10px] font-bold px-2 py-0.5 rounded-full text-white"
-                            style={{ background: "#B5451B" }}>Featured</span>
-                    )}
-                    {discount > 0 && (
-                        <span className="absolute bottom-2 left-2 z-10 text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-500 text-white">
-                            -{discount}%
-                        </span>
-                    )}
-                    {!inStock && (
-                        <div className="absolute inset-0 z-20 bg-white/70 flex items-center justify-center">
-                            <span className="text-xs font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">Out of Stock</span>
-                        </div>
-                    )}
-                </div>
-
-                {/* Info */}
-                <div className="p-3 flex flex-col flex-1">
-                    <p className="font-semibold text-gray-800 text-sm leading-tight mb-1 line-clamp-2 hover:text-[#B5451B] transition-colors">
-                        {p.name}
-                    </p>
-                    <div className="flex items-center gap-1.5 mb-2">
-                        <Stars rating={p.rating ?? 0} />
-                        <span className="text-[11px] text-gray-400">({p.reviewCount ?? 0})</span>
-                    </div>
-                    <div className="mt-auto">
-                        <div className="flex items-center gap-1.5 mb-2">
-                            <span className="font-bold text-base" style={{ color: "#B5451B" }}>৳{price}</span>
-                            {hasDiscount && (
-                                <span className="text-xs text-gray-400 line-through">৳{originalPrice}</span>
-                            )}
-                        </div>
-                        <Button
-                            onClick={handleAddToCart}
-                            className="w-full cursor-pointer text-white text-xs font-semibold rounded-full py-1.5 h-auto transition-all hover:opacity-90 active:scale-95"
-                            style={{ background: "#B5451B" }}
-                            disabled={!inStock || adding}
-                        >
-                            {adding ? (
-                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            ) : (
-                                <ShoppingCart className="w-3.5 h-3.5 mr-1.5" />
-                            )}
-                            {adding ? "Adding..." : "Add to Cart"}
-                        </Button>
-                    </div>
-                </div>
-            </div>
-        </Link>
-    );
-}
 
 // ── Filter Sidebar (shared between desktop + mobile Sheet) ───────────────────
 function FilterPanel({
@@ -487,7 +344,7 @@ function ProductsPageContent() {
                             </div>
                         ) : products.length > 0 ? (
                             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
-                                {products.map((p: TProduct) => <ProductCard key={p._id} p={p} />)}
+                                {products.map((p: TProduct) => <ProductCard key={p._id} product={p} />)}
                             </div>
                         ) : (
                             <div className="flex flex-col items-center justify-center py-24 text-center">

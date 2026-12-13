@@ -12,8 +12,8 @@ export default function ShowroomBanner() {
                 <p className="font-bold text-gray-900 text-base" style={{ overflowWrap: "break-word", minWidth: 0 }}>
                     আমাদের নিজস্ব শোরুম রয়েছে
                 </p>
-                <p className="text-sm text-gray-500 mt-0.5" style={{ overflowWrap: "break-word", minWidth: 0 }}>
-                    অনলাইন সেবার পাশাপাশি সরাসরি আমাদের শোরুমে এসে পণ্য ও সেবা সম্পর্কে বিস্তারিত জানতে পারবেন।
+                <p className="text-sm text-gray-500 mt-0.5 truncate">
+                    সরাসরি এসে পণ্য দেখুন ও বিস্তারিত জানুন।
                 </p>
             </div>
             <Link

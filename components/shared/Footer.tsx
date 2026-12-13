@@ -181,6 +181,17 @@ export default function Footer() {
                     <p className="text-xs text-gray-500">
                         © 2026 Sultan Bazar. All rights reserved.
                     </p>
+                    <p className="text-xs text-gray-500">
+                        Developed by{" "}
+                        <a
+                            href="https://isoftwarecare.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-gray-300 hover:text-white transition-colors underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded-sm"
+                        >
+                            Interactive Software Care
+                        </a>
+                    </p>
                     <span className="text-xs font-medium px-3 py-1 rounded-full text-gray-400 border border-white/8 bg-white/5">
                         Cash on Delivery
                     </span>
