@@ -74,7 +74,7 @@ export default function ProductCard({ product }: { product: TProduct }) {
     };
 
     return (
-        <Link href={`/shop/${product._id}`}>
+        <Link href={`/shop/${product.slug || product._id}`}>
             <div
                 className="hover-lift bg-white rounded-2xl overflow-hidden flex flex-col h-full cursor-pointer group"
                 style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.07)" }}

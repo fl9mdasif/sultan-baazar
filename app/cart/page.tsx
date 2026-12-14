@@ -71,7 +71,7 @@ function RemoteCartItemRow({ item }: { item: TCartItem }) {
                     </div>
                     <div className="flex-1 flex flex-col min-w-0">
                         <div className="flex items-start justify-between gap-2 mb-0.5">
-                            <Link href={`/shop/${item.product._id}`} className="flex-1 min-w-0">
+                            <Link href={`/shop/${item.product.slug || item.product._id}`} className="flex-1 min-w-0">
                                 <h3 className="font-semibold text-gray-900 text-sm leading-tight line-clamp-2">{item.product.name}</h3>
                             </Link>
                             <span className="font-black text-sm text-gray-900 flex-shrink-0">৳{subtotal}</span>
@@ -96,7 +96,7 @@ function RemoteCartItemRow({ item }: { item: TCartItem }) {
                         <Image src={item.product.thumbnail || "/placeholder-product.png"} alt={item.product.name} fill className="object-cover" />
                     </div>
                     <div className="min-w-0">
-                        <Link href={`/shop/${item.product._id}`} className="inline-block group-hover:text-[#B5451B] transition-colors">
+                        <Link href={`/shop/${item.product.slug || item.product._id}`} className="inline-block group-hover:text-[#B5451B] transition-colors">
                             <h3 className="font-bold text-gray-900 text-base leading-tight mb-0.5 line-clamp-2">{item.product.name}</h3>
                         </Link>
                         <p className="text-xs font-semibold text-[#B5451B]">{variant.name}</p>
