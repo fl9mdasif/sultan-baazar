@@ -36,12 +36,12 @@ import OrderSuccessModal from "@/components/checkout/OrderSuccessModal";
 import { CodPaymentNotice } from "@/components/checkout/CodPaymentNotice";
 import { CheckoutTotals } from "@/components/checkout/CheckoutTotals";
 import { useCheckoutPricing } from "@/hooks/useCheckoutPricing";
-import { BANGLADESH_DISTRICTS } from "@/lib/bangladeshDistricts";
+import { DeliveryAreaCard } from "@/components/checkout/DeliveryAreaCard";
 
 // Redux local cart
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { useGetDeliveryZonesQuery } from "@/redux/api/deliveryZoneApi";
-import { useValidatePromotionMutation } from "@/redux/api/promotionApi";
+import { usePreviewPromotionMutation, useValidatePromotionMutation } from "@/redux/api/promotionApi";
 import { clearLocalCart } from "@/redux/features/localCartSlice";
 import { useAddToCartMutation } from "@/redux/api/cartApi";
 
@@ -142,25 +142,25 @@ function GuestShippingSection({
     errors: Record<string, string>;
 }) {
     const inputCls =
-        "w-full rounded-xl border border-orange-100 bg-gray-50/50 px-4 py-3 text-sm font-semibold outline-none focus-visible:border-[#B5451B] focus-visible:bg-white transition-[border-color,background-color] shadow-sm";
+        "w-full rounded-xl border border-orange-100 bg-gray-50/50 px-4 py-3 text-base sm:text-sm font-semibold outline-none focus-visible:border-[#B5451B] focus-visible:bg-white transition-[border-color,background-color] shadow-sm";
     const errorInputCls =
-        "w-full rounded-xl border border-red-300 bg-red-50/5 px-4 py-3 text-sm font-semibold outline-none focus-visible:border-red-500 transition-[border-color] shadow-sm";
+        "w-full rounded-xl border border-red-300 bg-red-50/5 px-4 py-3 text-base sm:text-sm font-semibold outline-none focus-visible:border-red-500 transition-[border-color] shadow-sm";
     const labelCls =
         "text-[10px] font-bold text-gray-400 block px-1 mb-1.5";
     const errorLabelCls =
         "text-[10px] font-bold text-red-500 block px-1 mb-1.5";
 
     return (
-        <section className="bg-white rounded-[2.5rem] p-5 sm:p-8 border border-orange-100 shadow-sm relative overflow-hidden" aria-labelledby="guest-shipping-heading">
+        <section className="bg-white rounded-2xl sm:rounded-[2.5rem] p-4 sm:p-8 border border-orange-100 shadow-sm relative overflow-hidden" aria-labelledby="guest-shipping-heading">
             <div className="absolute top-0 right-0 w-32 h-32 bg-orange-50 opacity-20 rounded-full blur-2xl -mr-16 -mt-16" />
-            <h3 id="guest-shipping-heading" className="text-xl sm:text-2xl font-black text-gray-900 flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8 tracking-tight">
-                <div className="w-10 h-10 bg-[#B5451B] rounded-2xl flex items-center justify-center text-white shadow-lg shadow-[#B5451B]/20">
+            <h3 id="guest-shipping-heading" className="text-lg sm:text-2xl font-black text-gray-900 flex items-center gap-2 sm:gap-3 mb-4 sm:mb-8 tracking-tight">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[#B5451B] rounded-xl sm:rounded-2xl flex items-center justify-center text-white shadow-lg shadow-[#B5451B]/20">
                     <Truck className="w-5 h-5" />
                 </div>
                 Shipping Information
             </h3>
 
-            <div className="space-y-5">
+            <div className="flex flex-col gap-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                         <label className={errors.fullName ? errorLabelCls : labelCls}>Full Name *</label>
@@ -218,7 +218,7 @@ function GuestShippingSection({
                     {errors.address && <p className="text-[10px] font-bold text-red-500 mt-1 uppercase px-1">{errors.address}</p>}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                         <label className={errors.city ? errorLabelCls : labelCls}>City *</label>
                         <input
@@ -231,22 +231,6 @@ function GuestShippingSection({
                             }
                         />
                         {errors.city && <p className="text-[10px] font-bold text-red-500 mt-1 uppercase px-1">{errors.city}</p>}
-                    </div>
-                    <div>
-                        <label className={errors.district ? errorLabelCls : labelCls}>District *</label>
-                        <select
-                            className={`${errors.district ? errorInputCls : inputCls} bg-white`}
-                            value={form.district}
-                            onChange={(e) =>
-                                onChange({ ...form, district: e.target.value })
-                            }
-                        >
-                            <option value="">Select district</option>
-                            {BANGLADESH_DISTRICTS.map((d) => (
-                                <option key={d} value={d}>{d}</option>
-                            ))}
-                        </select>
-                        {errors.district && <p className="text-[10px] font-bold text-red-500 mt-1 uppercase px-1">{errors.district}</p>}
                     </div>
                     <div>
                         <label className={labelCls}>Postal Code</label>
@@ -304,9 +288,13 @@ function CheckoutPageContent() {
 
     const [selectedAddressId, setSelectedAddressId] = useState<string | null>(null);
     const { data: deliveryZonesData } = useGetDeliveryZonesQuery();
-    const [validatePromotion, { isLoading: isValidatingCoupon }] = useValidatePromotionMutation();
+    const [validatePromotion, { isLoading: isValidatingLoggedIn }] = useValidatePromotionMutation();
+    const [previewPromotion, { isLoading: isPreviewing }] = usePreviewPromotionMutation();
+    const isValidatingCoupon = isValidatingLoggedIn || isPreviewing;
     const [couponCode, setCouponCode] = useState("");
     const [couponDiscount, setCouponDiscount] = useState(0);
+    const [appliedCoupon, setAppliedCoupon] = useState("");
+    const [couponError, setCouponError] = useState("");
     const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
     const [addressToEdit, setAddressToEdit] = useState<TSavedAddress | undefined>(undefined);
 
@@ -445,14 +433,20 @@ function CheckoutPageContent() {
         : guestForm.district;
     const deliveryZones = ((deliveryZonesData as unknown as { data?: typeof deliveryZonesData })?.data ?? deliveryZonesData ?? []);
     const { isDeliveryAvailable, shippingCharge, total } = useCheckoutPricing(subtotal, activeDistrict, deliveryZones, couponDiscount);
+    const removeCoupon = () => { setCouponCode(""); setCouponDiscount(0); setAppliedCoupon(""); setCouponError(""); };
     const applyCoupon = async () => {
-        if (!couponCode.trim()) return toast.error("Enter a coupon code");
-        if (!userLoggedIn) return toast.info("Your coupon will be validated when the guest order is placed");
+        const code = couponCode.trim();
+        if (!code) return setCouponError("Enter a coupon code");
+        setCouponError("");
         try {
-            const raw = await validatePromotion({ code: couponCode, subtotal }).unwrap() as unknown;
+            const request = userLoggedIn ? validatePromotion : previewPromotion;
+            const raw = await request({ code, subtotal }).unwrap() as unknown;
             const result = (raw as { data?: { discount: number } }).data ?? raw as { discount: number };
-            setCouponDiscount(result.discount); toast.success("Coupon applied");
-        } catch (error: unknown) { setCouponDiscount(0); toast.error(getErrorMessage(error, "Coupon could not be applied")); }
+            setCouponDiscount(result.discount); setAppliedCoupon(code);
+        } catch (error: unknown) {
+            setCouponDiscount(0); setAppliedCoupon("");
+            setCouponError(getErrorMessage(error, "Coupon could not be applied"));
+        }
     };
 
     // ── Place order (logged-in user) ──────────────────────────────────
@@ -715,33 +709,33 @@ function CheckoutPageContent() {
     );
 
     return (
-        <div className="min-h-screen bg-[#FAFAF8] py-12 lg:py-20 overflow-x-hidden">
+        <div className="min-h-screen bg-[#FAFAF8] pt-3 pb-8 sm:py-12 lg:py-20 overflow-x-hidden">
             <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
                 {/* Header */}
-                <div className="mb-10">
+                <div className="mb-4 sm:mb-10">
                     <Link
                         href={isDirectBuy ? `/shop/${productIdParam}` : "/cart"}
-                        className="inline-flex items-center text-sm font-semibold text-[#B5451B] hover:gap-2 transition-all gap-1 mb-4"
+                        className="hidden sm:inline-flex items-center text-sm font-semibold text-[#B5451B] hover:gap-2 transition-all gap-1 mb-4"
                     >
                         <ChevronLeft className="w-4 h-4" /> Back to{" "}
                         {isDirectBuy ? "Product" : "Cart"}
                     </Link>
-                    <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
+                    <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
                         Secure <span style={{ color: "#B5451B" }}>Checkout</span>
                     </h1>
-                    <p className="text-gray-500 font-medium tracking-wide">
+                    <p className="text-sm sm:text-base text-gray-500 font-medium tracking-wide mt-0.5">
                         {isDirectBuy
                             ? "Complete your direct purchase"
                             : "Finalize your cart and get it delivered to your doorstep"}
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-start">
                     {/* Left: Forms */}
-                    <div className="min-w-0 lg:col-span-8 space-y-8 order-2 lg:order-1">
+                    <div className="min-w-0 lg:col-span-8 space-y-4 sm:space-y-8 order-2 lg:order-1">
                         {/* ── Shipping Address ── */}
                         {userLoggedIn ? (
-                            <section className="bg-white rounded-[2.5rem] p-5 sm:p-8 border border-orange-100 shadow-sm relative overflow-hidden" aria-labelledby="saved-address-heading">
+                            <section className="bg-white rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 border border-orange-100 shadow-sm relative overflow-hidden" aria-labelledby="saved-address-heading">
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-orange-50 opacity-20 rounded-full blur-2xl -mr-16 -mt-16" />
                                 <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
                                     <h3 id="saved-address-heading" className="text-xl sm:text-2xl font-black text-gray-900 flex items-center gap-2 sm:gap-3">
@@ -796,9 +790,9 @@ function CheckoutPageContent() {
                             </section>
                         ) : (
                             /* Guest path: quick-login + shipping form */
-                            <div className="space-y-6">
+                            <div className="space-y-4 sm:space-y-6">
                                 {/* Quick login card */}
-                                <div className="bg-white rounded-[2.5rem] p-6 sm:p-8 border border-orange-100 shadow-sm">
+                                <div className="bg-white rounded-2xl sm:rounded-[2.5rem] p-4 sm:p-8 border border-orange-100 shadow-sm">
                                     <h3 className="text-lg font-black text-gray-900 mb-1 flex items-center gap-2">
                                         <LogIn className="w-5 h-5" style={{ color: "#B5451B" }} />
                                         Already have an account?
@@ -842,12 +836,28 @@ function CheckoutPageContent() {
                         <CodPaymentNotice />
 
                         {/* Place order — below the form on small screens */}
-                        <div className="lg:hidden bg-white rounded-[2.5rem] border border-orange-100 shadow-xl overflow-hidden">{payBlock}</div>
+                        <div className="lg:hidden bg-white rounded-2xl sm:rounded-[2.5rem] border border-orange-100 shadow-xl overflow-hidden">{payBlock}</div>
                     </div>
 
                     {/* Right: Order Summary */}
-                    <aside className="min-w-0 lg:col-span-4 lg:sticky lg:top-24 order-1 lg:order-2">
-                        <div className="bg-white rounded-[2.5rem] border border-orange-100 shadow-xl overflow-hidden">
+                    <aside className="min-w-0 lg:col-span-4 lg:sticky lg:top-24 order-1 lg:order-2 space-y-4">
+                        {(!userLoggedIn || addresses.length === 0) && (
+                            <DeliveryAreaCard
+                                district={userLoggedIn ? loggedInForm.district : guestForm.district}
+                                onChange={(district) => {
+                                    if (userLoggedIn) {
+                                        setLoggedInForm({ ...loggedInForm, district });
+                                        setErrors({});
+                                    } else {
+                                        handleGuestFormChange({ ...guestForm, district });
+                                    }
+                                }}
+                                error={errors.district}
+                                deliveryAvailable={isDeliveryAvailable}
+                                shippingCharge={shippingCharge}
+                            />
+                        )}
+                        <div className="bg-white rounded-2xl sm:rounded-[2.5rem] border border-orange-100 shadow-xl overflow-hidden">
                             <div className="p-5 sm:p-8 border-b border-orange-100 bg-orange-50/20">
                                 <h3 className="text-xl sm:text-2xl font-black text-gray-900 mb-5 sm:mb-8 tracking-tight">Order Summary</h3>
                                 <div className="space-y-6 max-h-[300px] overflow-y-auto pr-2 scrollbar-hide">
@@ -873,7 +883,7 @@ function CheckoutPageContent() {
                                 </div>
                             </div>
 
-                            <CheckoutTotals subtotal={subtotal} shippingCharge={shippingCharge} discount={couponDiscount} deliveryAvailable={isDeliveryAvailable} couponCode={couponCode} validatingCoupon={isValidatingCoupon} onCouponChange={(value) => { setCouponCode(value); setCouponDiscount(0); }} onApplyCoupon={applyCoupon} />
+                            <CheckoutTotals subtotal={subtotal} total={total} shippingCharge={shippingCharge} discount={couponDiscount} deliveryAvailable={isDeliveryAvailable} couponCode={couponCode} appliedCoupon={appliedCoupon} couponError={couponError} validatingCoupon={isValidatingCoupon} onCouponChange={(value) => { setCouponCode(value); setCouponDiscount(0); setAppliedCoupon(""); setCouponError(""); }} onApplyCoupon={applyCoupon} onRemoveCoupon={removeCoupon} />
 
                             <div className="hidden lg:block">{payBlock}</div>
                         </div>

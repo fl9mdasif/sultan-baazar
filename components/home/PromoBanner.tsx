@@ -18,7 +18,7 @@ export default function PromoBanner() {
     const handleCopy = () => {
         navigator.clipboard.writeText(promo.code).then(() => {
             setCopied(true);
-            toast.success("Coupon code copied!");
+            toast.success("কুপন কোড কপি হয়েছে!");
             setTimeout(() => setCopied(false), 2000);
         });
     };
@@ -27,27 +27,27 @@ export default function PromoBanner() {
         <>
         {/* ── Announcement strip ── */}
         <div
-            className="shimmer relative w-full py-3 text-white overflow-hidden"
+            className="shimmer relative w-full py-2 md:py-3 text-white overflow-hidden"
             style={{ background: "linear-gradient(90deg, var(--brand-primary), var(--brand-gold), var(--brand-primary))" }}
         >
             <div className="flex items-center justify-center gap-3 px-4 text-center">
                 <p className="text-xs md:text-sm font-semibold">
-                    Free Delivery on orders above{" "}
-                    <span className="font-extrabold text-yellow-300">৳1,000</span>
+                    <span className="font-extrabold text-yellow-300">৳১,০০০</span>{" "}
+                    এর বেশি অর্ডারে ফ্রি ডেলিভারি
                     <span className="hidden sm:inline">
-                        {" "}— Use code{" "}
+                        {" "}— কোড{" "}
                         <span className="font-extrabold text-yellow-300">{promo.code}</span>
-                        {" "}for {displayValue} off your first order
+                        {" "}ব্যবহার করে প্রথম অর্ডারে {displayValue} ছাড় পান
                     </span>
                 </p>
             </div>
         </div>
 
         {/* ── Promo card ── */}
-        <section className="py-6 lg:py-10" style={{ background: "var(--brand-cream)" }}>
+        <section className="py-3 lg:py-10" style={{ background: "var(--brand-cream)" }}>
             <div className="container mx-auto max-w-5xl">
                 <motion.div
-                    className="shimmer relative rounded-3xl overflow-hidden flex items-center gap-4 md:gap-8 p-6 md:p-10"
+                    className="shimmer relative rounded-3xl overflow-hidden flex items-center gap-3 md:gap-8 p-4 md:p-10"
                     style={{
                         background: "linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-dark) 100%)",
                         boxShadow: "0 6px 28px rgba(181,69,27,0.35)",
@@ -73,21 +73,21 @@ export default function PromoBanner() {
 
                     {/* Left content */}
                     <div className="flex-1 min-w-0 relative z-10">
-                        <h2
-                            className="text-2xl md:text-4xl font-black text-white leading-none mb-4"
+                        <h1
+                            className="text-2xl md:text-4xl font-black text-white leading-none mb-2 md:mb-4"
                             style={{ overflowWrap: "break-word", minWidth: 0 }}
                         >
-                            SAVE <span style={{ color: "var(--brand-gold-light)" }}>{displayValue}</span> TODAY
-                        </h2>
+                            আজই <span style={{ color: "var(--brand-gold-light)" }}>{displayValue}</span> ছাড় পান
+                        </h1>
 
                         {/* Voucher copy row */}
-                        <div className="flex flex-wrap items-center gap-2 mb-5">
-                            <span className="text-xs text-white/70 font-medium">Use voucher</span>
+                        <div className="flex flex-wrap items-center gap-2 mb-3 md:mb-5">
+                            <span className="text-xs text-white/70 font-medium">ভাউচার কোড</span>
                             <button
                                 onClick={handleCopy}
                                 className="inline-flex items-center gap-1.5 font-mono text-xs font-bold px-3 py-1 rounded-md transition-[opacity,transform] hover:opacity-80 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                                 style={{ color: "var(--brand-gold-light)", border: "1.5px dashed var(--brand-gold-light)" }}
-                                aria-label={`Copy coupon code ${promo.code}`}
+                                aria-label={`কুপন কোড ${promo.code} কপি করুন`}
                             >
                                 {promo.code}
                                 {copied
@@ -97,13 +97,13 @@ export default function PromoBanner() {
                             </button>
                         </div>
 
-                        <Link
+                        {/* <Link
                             href="/shop"
                             className="inline-flex items-center gap-2 text-sm font-bold px-5 py-2.5 rounded-full transition-[opacity,transform] hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                             style={{ background: "white", color: "var(--brand-primary)" }}
                         >
-                            Shop the offer
-                        </Link>
+                            অফারটি দেখুন
+                        </Link> */}
                     </div>
 
                     {/* Badge */}
@@ -115,7 +115,7 @@ export default function PromoBanner() {
                         }}
                     >
                         <span className="text-xl md:text-3xl font-black leading-none" style={{ color: "var(--brand-primary-dark)" }}>{displayValue}</span>
-                        <span className="text-[10px] md:text-xs font-bold" style={{ color: "var(--brand-primary-dark)" }}>OFF</span>
+                        <span className="text-[10px] md:text-xs font-bold" style={{ color: "var(--brand-primary-dark)" }}>ছাড়</span>
                     </div>
                 </motion.div>
             </div>

@@ -54,10 +54,10 @@ export default function Categories() {
     if (categories.length === 0) return null;
 
     return (
-        <section className="pt-5 pb-1" style={{ background: "var(--brand-cream)" }}>
+        <section className="pt-3 lg:pt-4 pb-1" style={{ background: "var(--brand-cream)" }}>
             {/* lg-only section headline */}
             <motion.div
-                className="hidden lg:flex lg:items-center lg:justify-between lg:mb-6"
+                className="hidden lg:flex lg:items-center lg:justify-between lg:mb-4"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -68,11 +68,11 @@ export default function Categories() {
                         className="text-3xl font-black text-gray-900 mb-2"
                         style={{ overflowWrap: "break-word", minWidth: 0 }}
                     >
-                        Browse by{" "}
-                        <span style={{ color: "var(--brand-primary)" }}>Category</span>
+                        ক্যাটাগরি অনুযায়ী{" "}
+                        <span style={{ color: "var(--brand-primary)" }}>দেখুন</span>
                     </h2>
-                    <p className="text-sm text-gray-500 mx-auto max-w-md" style={{ overflowWrap: "break-word" }}>
-                        Explore our full range of authentic Bangladeshi spices, oils, and cooking essentials — sorted for easy discovery.
+                    <p className="text-sm text-gray-500 truncate">
+                        খাঁটি মশলা, তেল ও রান্নার সব উপকরণ এক জায়গায়
                     </p>
                 </div>
                 <Link
@@ -80,24 +80,24 @@ export default function Categories() {
                     className="flex-shrink-0 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] rounded"
                     style={{ color: "var(--brand-primary)" }}
                 >
-                    View All
+                    সব দেখুন
                 </Link>
             </motion.div>
 
             <motion.div
-                className="flex items-center justify-between mb-3 lg:hidden"
+                className="flex items-center justify-between mb-2 lg:hidden"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
             >
-                <h2 className="text-[17px] font-bold text-gray-900">Categories</h2>
+                <h2 className="font-bengali text-[17px] font-bold text-gray-900">ক্যাটাগরি</h2>
                 <Link
                     href="/shop"
                     className="text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] rounded"
                     style={{ color: "var(--brand-primary)" }}
                 >
-                    View All
+                    সব দেখুন
                 </Link>
             </motion.div>
             <motion.div

@@ -300,7 +300,7 @@ export function OrdersList({ orders, title, description, showTabs = true }: Orde
                                             <div className="flex gap-4 items-center flex-1 w-full max-w-lg">
                                                 <div className="w-20 h-20 bg-gray-50 rounded-xl overflow-hidden border border-gray-100 flex-shrink-0 relative">
                                                     <Image
-                                                        src={productImage || "/placeholder.png"}
+                                                        src={productImage || "/placeholder-product.webp"}
                                                         alt={productName}
                                                         fill
                                                         className="object-cover"

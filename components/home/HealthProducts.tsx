@@ -72,8 +72,8 @@ export default function HealthProducts() {
                     <h2 className="font-bengali text-3xl lg:text-5xl font-black text-gray-900 tracking-tight">
                         প্রকৃতির <span style={{ color: "#B5451B" }}>সেরা উপহার</span>
                     </h2>
-                    <p className="text-gray-500 mt-6 max-w-xl mx-auto text-sm lg:text-base leading-relaxed">
-                        Health-focused natural products curated for your holistic wellbeing and daily nourishment.
+                    <p className="text-gray-500 mt-4 text-sm lg:text-base truncate">
+                        আপনার সুস্থ জীবনের জন্য বাছাই করা প্রাকৃতিক পণ্য
                     </p>
                 </motion.div>
 

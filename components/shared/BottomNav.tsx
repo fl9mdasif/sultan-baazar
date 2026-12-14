@@ -39,7 +39,8 @@ export default function BottomNav() {
                 boxShadow: "0 -4px 20px rgba(0,0,0,0.08)",
             }}
         >
-            <div className="flex items-center justify-around px-2 py-2 pb-safe">
+            <div className="flex items-center justify-around px-2 h-14 box-content"
+                style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
                 {TABS.map((tab) => {
                     const isActive =
                         tab.href === "/"

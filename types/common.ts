@@ -44,6 +44,8 @@ export interface TCategory {
 
 // ─── Product Types ────────────────────────────────────────────────────────────
 
+export type WeightUnit = "kg" | "gm" | "l" | "ml";
+
 export interface TVariant {
   _id?: string;
   name: string;
@@ -52,6 +54,7 @@ export interface TVariant {
   discountPrice?: number;
   stock: number;
   weight?: number;
+  weightUnit?: WeightUnit;
   isAvailable?: boolean;
 }
 

@@ -21,7 +21,7 @@ const customerLinks = [
 const contactItems = [
     {
         icon: MapPin,
-        content: "House 26, Road 03, PC Culture Housing Society, Mohammadpur, Dhaka 1216",
+        content: "House 26, Road 03, PC Culture Housing Society, Mohammadpur, Dhaka - 1207, Bangladesh",
     },
     {
         icon: Phone,
@@ -59,7 +59,7 @@ export default function Footer() {
         <footer className="relative text-gray-300" style={{ overflow: "clip" }}>
             {/* Background */}
             <Image
-                src="/images/footer-image.jpg"
+                src="/images/footer-image.webp"
                 alt=""
                 aria-hidden="true"
                 fill
@@ -74,9 +74,9 @@ export default function Footer() {
                     {/* Col 1 — Brand */}
                     <div>
                         <Link href="/" className="inline-block mb-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white rounded-sm">
-                            <div className="relative w-44 h-14">
+                            <div className="relative w-44 h-20">
                                 <Image
-                                    src="/assets/logo-white-bg-removed.webp"
+                                    src="/assets/logo-bg-removed.webp"
                                     alt="Sultan Bazar"
                                     fill
                                     className="object-contain object-left"
@@ -180,6 +180,17 @@ export default function Footer() {
                 <div className="container mx-auto px-4 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <p className="text-xs text-gray-500">
                         © 2026 Sultan Bazar. All rights reserved.
+                    </p>
+                    <p className="text-xs text-gray-500">
+                        Developed by{" "}
+                        <a
+                            href="https://isoftwarecare.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-gray-300 hover:text-white transition-colors underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded-sm"
+                        >
+                            Interactive Software Care
+                        </a>
                     </p>
                     <span className="text-xs font-medium px-3 py-1 rounded-full text-gray-400 border border-white/8 bg-white/5">
                         Cash on Delivery

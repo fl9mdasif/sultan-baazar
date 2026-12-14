@@ -9,46 +9,46 @@ import { Leaf, Award, Heart, Users, Truck, Shield, Factory, MapPin, Package, Sta
 // ─── data ───────────────────────────────────────────────────────────────────
 
 const STATS = [
-    { Icon: Factory, value: "1994", label: "Founded in Dhaka" },
-    { Icon: MapPin, value: "50+", label: "Cities delivered" },
-    { Icon: Package, value: "24", label: "Product lines" },
-    { Icon: Star, value: "4.8", label: "Customer rating" },
+    { Icon: Factory, value: "1994", label: "ঢাকায় প্রতিষ্ঠিত" },
+    { Icon: MapPin, value: "50+", label: "শহরে ডেলিভারি" },
+    { Icon: Package, value: "24", label: "পণ্যের ধরন" },
+    { Icon: Star, value: "4.8", label: "গ্রাহক রেটিং" },
 ] as const;
 
 const VALUES = [
     {
         Icon: Leaf,
-        title: "Natural Ingredients",
-        desc: "Every product uses 100% natural ingredients — no artificial preservatives, colours or flavour enhancers.",
+        title: "প্রাকৃতিক উপাদান",
+        desc: "প্রতিটি পণ্যে ১০০% প্রাকৃতিক উপাদান — কোনো কৃত্রিম প্রিজারভেটিভ, রং বা ফ্লেভার নেই।",
     },
     {
         Icon: Award,
-        title: "BSTI Certified",
-        desc: "Our full range meets Bangladesh Standards and Testing Institution requirements before anything ships.",
+        title: "বিএসটিআই সনদপ্রাপ্ত",
+        desc: "বাজারে আসার আগে আমাদের সব পণ্য বাংলাদেশ স্ট্যান্ডার্ডস অ্যান্ড টেস্টিং ইনস্টিটিউশনের মান পূরণ করে।",
     },
     {
         Icon: Heart,
-        title: "Generational Recipes",
-        desc: "Flavours refined over decades of Bangladeshi culinary tradition, brought to your kitchen exactly as they were.",
+        title: "বংশপরম্পরার রেসিপি",
+        desc: "দশকের পর দশক ধরে বাংলাদেশের রান্নার ঐতিহ্যে পরিশীলিত স্বাদ, ঠিক আগের মতো করেই আপনার রান্নাঘরে।",
     },
     {
         Icon: Users,
-        title: "Local Farmers",
-        desc: "Sourced directly from trusted growers across Bangladesh — no middlemen, more for the people who grow it.",
+        title: "স্থানীয় কৃষক",
+        desc: "দেশের বিশ্বস্ত চাষিদের কাছ থেকে সরাসরি সংগ্রহ — মধ্যস্বত্বভোগী নেই, লাভ পান উৎপাদনকারী।",
     },
     {
         Icon: Truck,
-        title: "2–4 Day Delivery",
-        desc: "Fresh to your doorstep within two to four business days, across more than fifty cities nationwide.",
+        title: "২–৪ দিনে ডেলিভারি",
+        desc: "পঞ্চাশটিরও বেশি শহরে দুই থেকে চার কর্মদিবসের মধ্যে তাজা পণ্য আপনার দোরগোড়ায়।",
     },
     {
         Icon: Shield,
-        title: "Own Processing Unit",
-        desc: "Handled in-house under strict hygiene and quality control — the same care applied to every batch.",
+        title: "নিজস্ব প্রক্রিয়াজাত ইউনিট",
+        desc: "কঠোর স্বাস্থ্যবিধি ও মান নিয়ন্ত্রণে নিজস্ব কারখানায় প্রস্তুত — প্রতিটি ব্যাচে একই যত্ন।",
     },
 ] as const;
 
-const BADGES = ["BSTI Certified", "100% Natural", "No Preservatives", "Locally Sourced"] as const;
+const BADGES = ["বিএসটিআই সনদপ্রাপ্ত", "১০০% প্রাকৃতিক", "প্রিজারভেটিভমুক্ত", "স্থানীয় উৎস"] as const;
 
 // ─── component ──────────────────────────────────────────────────────────────
 
@@ -547,8 +547,8 @@ export default function AboutPage() {
                 {/* ── Hero ───────────────────────────────────────────────────── */}
                 <section className="about-hero">
                     <Image
-                        src="/images/spoon-masala.jpg"
-                        alt="Sultan Bazar spices"
+                        src="/images/spoon-masala.webp"
+                        alt="সুলতান বাজারের মশলা"
                         fill
                         className="object-cover object-center"
                         priority
@@ -557,14 +557,14 @@ export default function AboutPage() {
                     <div className="about-container">
                         <div className="about-hero-content">
                             <h1>
-                                Pure food from <em>Bangladesh's farms.</em>
+                                বাংলাদেশের মাঠ থেকে <em>খাঁটি খাবার।</em>
                             </h1>
                             <p>
-                                Natural, preservative-free products sourced directly from
-                                trusted local growers — delivered to Bangladeshi families since 1994.
+                                প্রাকৃতিক ও প্রিজারভেটিভমুক্ত পণ্য সরাসরি বিশ্বস্ত স্থানীয় চাষিদের কাছ থেকে —
+                                ১৯৯৪ সাল থেকে বাংলাদেশের পরিবারগুলোর ঘরে ঘরে।
                             </p>
                             <Link href="/shop" className="about-hero-cta">
-                                Shop Products
+                                পণ্য দেখুন
                             </Link>
                         </div>
                     </div>
@@ -577,19 +577,18 @@ export default function AboutPage() {
                         <div className="about-story-grid">
                             <div>
                                 <h2>
-                                    Rooted in tradition,{" "}
-                                    <em>built for today.</em>
+                                    ঐতিহ্যে শেকড়,{" "}
+                                    <em>আজকের জন্য তৈরি।</em>
                                 </h2>
                                 <p>
-                                    Sultan Bazar was founded in 1994 in Dhaka with one goal —
-                                    to give Bangladeshi families the purest, most authentic food
-                                    products at fair prices. What began as a small mustard-oil
-                                    producer has grown into one of the country's most trusted names.
+                                    সুলতান বাজারের যাত্রা শুরু ১৯৯৪ সালে ঢাকায়, একটাই লক্ষ্য নিয়ে — ন্যায্য দামে
+                                    বাংলাদেশের পরিবারগুলোর হাতে সবচেয়ে খাঁটি ও নির্ভেজাল খাদ্যপণ্য তুলে দেওয়া।
+                                    ছোট একটি সরিষার তেল উৎপাদক হিসেবে শুরু করে আজ আমরা দেশের অন্যতম বিশ্বস্ত নাম।
                                 </p>
                                 <p>
-                                    Our range now spans premium mustard oils, hand-crafted masala
-                                    mixes, aromatic rice, whole spices and more — every product made
-                                    with the same care that defined our very first batch.
+                                    এখন আমাদের পণ্যের তালিকায় রয়েছে প্রিমিয়াম সরিষার তেল, হাতে তৈরি মশলার মিশ্রণ,
+                                    সুগন্ধি চাল, আস্ত মশলা এবং আরও অনেক কিছু — প্রতিটি পণ্য তৈরি হয় আমাদের
+                                    প্রথম ব্যাচের মতোই একই যত্নে।
                                 </p>
                                 <div className="about-badges">
                                     {BADGES.map((t) => (
@@ -605,7 +604,7 @@ export default function AboutPage() {
                                 <div className="about-story-img-wrap">
                                     <Image
                         src="/images/jar_opening.webp"
-                                        alt="Sultan Bazar products"
+                                        alt="সুলতান বাজারের পণ্য"
                                         fill
                                         className="object-cover object-center"
                                     />
@@ -622,7 +621,7 @@ export default function AboutPage() {
                                             4.8 / 5
                                         </p>
                                         <p style={{ fontSize: "0.7rem", color: "var(--clr-muted)", marginTop: "0.2rem" }}>
-                                            Customer rating
+                                            গ্রাহক রেটিং
                                         </p>
                                     </div>
                                 </div>
@@ -648,7 +647,7 @@ export default function AboutPage() {
                     {/* ── Values ─────────────────────────────────────────────── */}
                     <section className="about-values">
                         <h2>
-                            What we <em>stand for.</em>
+                            আমরা যে <em>মূল্যবোধে বিশ্বাসী।</em>
                         </h2>
                         <div className="about-values-grid">
                             {VALUES.map(({ Icon, title, desc }) => (
@@ -673,8 +672,8 @@ export default function AboutPage() {
                         <div className="about-showroom-photos">
                             <div className="about-showroom-photo">
                                 <Image
-                                    src="/images/showroom-front.jpg"
-                                    alt="Sultan Bazar showroom — সামনের দৃশ্য"
+                                    src="/assets/showroom/store-front.webp"
+                                    alt="সুলতান বাজার শোরুম — সামনের দৃশ্য"
                                     fill
                                     className="object-cover object-center"
                                 />
@@ -682,8 +681,8 @@ export default function AboutPage() {
                             </div>
                             <div className="about-showroom-photo">
                                 <Image
-                                    src="/images/showroom-indoor.jpg"
-                                    alt="Sultan Bazar showroom — ভেতরের দৃশ্য"
+                                    src="/assets/showroom/vitorer-pic.webp"
+                                    alt="সুলতান বাজার শোরুম — ভেতরের দৃশ্য"
                                     fill
                                     className="object-cover object-center"
                                 />
@@ -701,7 +700,7 @@ export default function AboutPage() {
                                     আমাদের শোরুমে এসে পরিদর্শন করুন এবং অনলাইনে অর্ডার করার সময় কোড{" "}
                                     <span className="about-showroom-coupon-code">SHOWROOM15</span>{" "}
                                     ব্যবহার করে{" "}
-                                    <strong style={{ color: "var(--clr-brand)" }}>flat 15% ছাড়</strong> পান।
+                                    <strong style={{ color: "var(--clr-brand)" }}>১৫% ছাড়</strong> পান।
                                 </p>
                             </div>
                         </div>
@@ -710,20 +709,20 @@ export default function AboutPage() {
                     {/* ── CTA ────────────────────────────────────────────────── */}
                     <section className="about-cta">
                         <Image
-                            src="/images/footer-image.jpg"
-                            alt="Sultan Bazar products"
+                            src="/images/footer-image.webp"
+                            alt="সুলতান বাজারের পণ্য"
                             fill
                             className="object-cover object-center"
                         />
                         <div className="about-cta-overlay" aria-hidden="true" />
                         <div className="about-cta-content">
-                            <h2>Taste the difference.</h2>
+                            <h2>স্বাদের পার্থক্য নিজেই <em>অনুভব করুন।</em></h2>
                             <p>
-                                Explore our full range of authentic Bangladeshi food products —
-                                crafted with care, delivered fresh.
+                                খাঁটি বাংলাদেশি খাদ্যপণ্যের পূর্ণ সংগ্রহ দেখুন —
+                                যত্নে তৈরি, তাজা অবস্থায় আপনার ঘরে।
                             </p>
                             <Link href="/shop" className="about-cta-btn">
-                                Browse Products
+                                সব পণ্য দেখুন
                             </Link>
                         </div>
                     </section>

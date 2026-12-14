@@ -104,7 +104,7 @@ export default function SignUpPage() {
                     <Link href="/" className="inline-block">
                         <div className="relative w-48 h-12">
                             <Image
-                                src="/assets/logo-white-bg-removed.webp"
+                                src="/assets/logo-bg-removed.webp"
                                 alt="Sultan Bazar"
                                 fill
                                 className="object-contain object-left"
@@ -152,7 +152,7 @@ export default function SignUpPage() {
                     <Link href="/" className="flex items-center gap-2 mb-6 lg:hidden">
                         <div className="relative w-32 h-10">
                             <Image
-                                src="/assets/logo-white-bg-removed.webp"
+                                src="/assets/logo-bg-removed.webp"
                                 alt="Sultan Bazar"
                                 fill
                                 className="object-contain object-left"

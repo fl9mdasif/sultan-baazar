@@ -67,11 +67,11 @@ function RemoteCartItemRow({ item }: { item: TCartItem }) {
             <div className="sm:hidden bg-white rounded-2xl border border-gray-100 p-3 shadow-sm">
                 <div className="flex gap-3">
                     <div className="relative w-[76px] h-[76px] rounded-xl overflow-hidden border border-orange-100 bg-orange-50 flex-shrink-0">
-                        <Image src={item.product.thumbnail || "/placeholder-product.png"} alt={item.product.name} fill className="object-cover" />
+                        <Image src={item.product.thumbnail || "/placeholder-product.webp"} alt={item.product.name} fill className="object-cover" />
                     </div>
                     <div className="flex-1 flex flex-col min-w-0">
                         <div className="flex items-start justify-between gap-2 mb-0.5">
-                            <Link href={`/shop/${item.product._id}`} className="flex-1 min-w-0">
+                            <Link href={`/shop/${item.product.slug || item.product._id}`} className="flex-1 min-w-0">
                                 <h3 className="font-semibold text-gray-900 text-sm leading-tight line-clamp-2">{item.product.name}</h3>
                             </Link>
                             <span className="font-black text-sm text-gray-900 flex-shrink-0">৳{subtotal}</span>
@@ -93,10 +93,10 @@ function RemoteCartItemRow({ item }: { item: TCartItem }) {
             <div className="hidden sm:grid grid-cols-12 gap-4 items-center py-5 border-b border-orange-100 last:border-0 group hover:bg-orange-50/20 transition-colors rounded-xl px-2 -mx-2">
                 <div className="col-span-6 flex items-center gap-4">
                     <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-orange-100 bg-white shadow-sm flex-shrink-0">
-                        <Image src={item.product.thumbnail || "/placeholder-product.png"} alt={item.product.name} fill className="object-cover" />
+                        <Image src={item.product.thumbnail || "/placeholder-product.webp"} alt={item.product.name} fill className="object-cover" />
                     </div>
                     <div className="min-w-0">
-                        <Link href={`/shop/${item.product._id}`} className="inline-block group-hover:text-[#B5451B] transition-colors">
+                        <Link href={`/shop/${item.product.slug || item.product._id}`} className="inline-block group-hover:text-[#B5451B] transition-colors">
                             <h3 className="font-bold text-gray-900 text-base leading-tight mb-0.5 line-clamp-2">{item.product.name}</h3>
                         </Link>
                         <p className="text-xs font-semibold text-[#B5451B]">{variant.name}</p>
@@ -139,7 +139,7 @@ function LocalCartItemRow({ item }: { item: LocalCartItem }) {
             <div className="sm:hidden bg-white rounded-2xl border border-gray-100 p-3 shadow-sm">
                 <div className="flex gap-3">
                     <div className="relative w-[76px] h-[76px] rounded-xl overflow-hidden border border-orange-100 bg-orange-50 flex-shrink-0">
-                        <Image src={item.productThumbnail || "/placeholder-product.png"} alt={item.productName} fill className="object-cover" />
+                        <Image src={item.productThumbnail || "/placeholder-product.webp"} alt={item.productName} fill className="object-cover" />
                     </div>
                     <div className="flex-1 flex flex-col min-w-0">
                         <div className="flex items-start justify-between gap-2 mb-0.5">
@@ -165,7 +165,7 @@ function LocalCartItemRow({ item }: { item: LocalCartItem }) {
             <div className="hidden sm:grid grid-cols-12 gap-4 items-center py-5 border-b border-orange-100 last:border-0 group hover:bg-orange-50/20 transition-colors rounded-xl px-2 -mx-2">
                 <div className="col-span-6 flex items-center gap-4">
                     <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-orange-100 bg-white shadow-sm flex-shrink-0">
-                        <Image src={item.productThumbnail || "/placeholder-product.png"} alt={item.productName} fill className="object-cover" />
+                        <Image src={item.productThumbnail || "/placeholder-product.webp"} alt={item.productName} fill className="object-cover" />
                     </div>
                     <div className="min-w-0">
                         <Link href={`/shop/${item.productId}`} className="inline-block group-hover:text-[#B5451B] transition-colors">
@@ -222,7 +222,7 @@ function CartLayout({
                 <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
                         <Link href="/shop" className="inline-flex items-center text-sm font-semibold text-[#B5451B] hover:gap-2 transition-all gap-1 mb-4">
-                            <ChevronLeft className="w-4 h-4" /> Back to Products
+                            {/* <ChevronLeft className="w-4 h-4" /> Back to Products */}
                         </Link>
                         <h1 className="text-4xl font-extrabold text-gray-900 leading-tight">Shopping <span style={{ color: "#B5451B" }}>Cart</span></h1>
                         <p className="text-gray-500 font-medium">{items.length} items waiting for you</p>

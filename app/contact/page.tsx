@@ -11,7 +11,7 @@ const CONTACT_INFO = [
     {
         icon: <MapPin className="w-5 h-5" />,
         title: "Our Office",
-        lines: ["house 26, road 03, PC culture housing societ", "Mohammedpur, Dhaka 1216", "Bangladesh"],
+        lines: ["house 26, road 03, PC culture housing societ", "Mohammedpur, Dhaka - 1207, Bangladesh"],
     },
     {
         icon: <Phone className="w-5 h-5" />,
@@ -289,7 +289,7 @@ export default function ContactPage() {
                         <div className="text-center">
                             <MapPin className="w-12 h-12 mx-auto mb-3" style={{ color: "#B5451B" }} />
                             <p className="font-bold text-gray-800 text-lg">ASR Global Trade</p>
-                            <p className="text-gray-600 text-sm italic">house 26, road 03, PC culture housing societ, Mohammedpur, Dhaka 1216</p>
+                            <p className="text-gray-600 text-sm italic">house 26, road 03, PC culture housing societ, Mohammedpur, Dhaka - 1207, Bangladesh</p>
                         </div>
                     </div>
                 </div>

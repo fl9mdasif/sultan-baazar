@@ -31,13 +31,13 @@ function FloatingCard({ Icon, title, sub }: { Icon: React.ElementType; title: st
 
 export default function Hero() {
     return (
-        <section className="relative w-full overflow-hidden aspect-[16/9] md:aspect-auto md:h-[650px] lg:h-[720px]">
+        <section className="relative w-full overflow-hidden aspect-[16/9] md:aspect-auto md:h-[650px] lg:h-[576px]">
 
             {/* ── Background: hero-lg.webp for all screen sizes ── */}
             <div className="absolute inset-0">
                 <Image
                     src="/assets/hero/hero-lg.webp"
-                    alt="Sultan Bazar — সুলতান বাজার"
+                    alt="সুলতান বাজার — খাঁটি মশলা ও রান্নার উপকরণ"
                     fill
                     className="object-cover object-center"
                     priority

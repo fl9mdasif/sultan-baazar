@@ -5,12 +5,15 @@ export function ProductCardSkeleton() {
         <div className="bg-white rounded-2xl overflow-hidden flex flex-col" style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.07)" }}>
             <Skeleton className="aspect-square w-full rounded-none" />
             <div className="p-3 flex flex-col gap-2 flex-1">
-                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-3.5 w-3/4" />
                 <Skeleton className="h-3 w-1/2" />
-                <Skeleton className="h-3 w-1/3" />
-                <div className="flex items-center justify-between mt-auto pt-1">
-                    <Skeleton className="h-5 w-12" />
-                    <Skeleton className="h-8 w-8 rounded-full" />
+                <div className="flex items-center justify-between">
+                    <Skeleton className="h-4 w-12" />
+                    <Skeleton className="h-3 w-14" />
+                </div>
+                <div className="flex items-center gap-2 mt-auto">
+                    <Skeleton className="h-8 flex-1 rounded-lg" />
+                    <Skeleton className="h-8 w-8 rounded-lg" />
                 </div>
             </div>
         </div>

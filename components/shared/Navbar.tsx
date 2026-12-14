@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { ShoppingCart, User, Menu, LogOut, LayoutDashboard, ChevronDown, Package, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +24,9 @@ const navLinks = [
 
 export default function Navbar() {
     const router = useRouter();
+    const pathname = usePathname();
+    // Product detail page uses its own app-style header on mobile
+    const hideOnMobile = /^\/shop\/[^/]+$/.test(pathname ?? "");
     const [scrolled, setScrolled] = useState(false);
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [catDropdownOpen, setCatDropdownOpen] = useState(false);
@@ -82,12 +85,12 @@ export default function Navbar() {
         <header
             className={`sticky top-0 z-50 w-full transition-all duration-300 ${
                 scrolled ? "shadow-lg" : ""
-            }`}
+            } ${hideOnMobile ? "hidden md:block" : ""}`}
             style={{ background: "#FDF6EC" }}
         >
             {/* Main nav row */}
             <div
-                className="bg-white px-4 py-2.5"
+                className="bg-white px-3 py-1.5 lg:px-4 lg:py-2.5"
                 style={{
                     boxShadow: scrolled
                         ? "0 2px 20px rgba(0,0,0,0.10)"
@@ -101,7 +104,7 @@ export default function Navbar() {
                         <Sheet>
                             <SheetTrigger asChild>
                                 <button
-                                    className="w-10 h-10 flex items-center justify-center rounded-xl cursor-pointer transition-colors hover:bg-orange-50"
+                                    className="w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center rounded-xl cursor-pointer transition-colors hover:bg-orange-50"
                                     style={{ background: "#FDF6EC" }}
                                     aria-label="Open menu"
                                 >
@@ -250,7 +253,7 @@ export default function Navbar() {
                         <Link href="/" className="hidden lg:flex items-center">
                             <div className="relative w-44 h-12">
                                 <Image
-                                    src="/assets/logo-white-bg-removed.webp"
+                                    src="/assets/logo-bg-removed.webp"
                                     alt="Sultan Bazar — সুলতান বাজার"
                                     fill
                                     className="object-contain object-left"
@@ -261,8 +264,8 @@ export default function Navbar() {
                     </div>
 
                     {/* ── CENTER: Brand logo (mobile) + Nav links (desktop) ── */}
-                    <Link href="/" aria-label="Sultan Bazar home" className="lg:hidden relative flex-1 h-16 min-w-0">
-                        <Image src="/assets/logo-white-bg-removed.webp" alt="Sultan Bazar — সুলতান বাজার" fill sizes="220px" className="object-contain" priority />
+                    <Link href="/" aria-label="Sultan Bazar home" className="lg:hidden relative flex-1 h-9 min-w-0">
+                        <Image src="/assets/logo-bg-removed.webp" alt="Sultan Bazar — সুলতান বাজার" fill sizes="220px" className="object-contain" priority />
                     </Link>
 
                     <nav className="hidden lg:flex items-center gap-1">
@@ -348,7 +351,7 @@ export default function Navbar() {
                         {/* Wishlist — mobile only */}
                         <Link
                             href="/wishlist"
-                            className="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl cursor-pointer transition-colors hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5451B]"
+                            className="lg:hidden relative w-9 h-9 flex items-center justify-center rounded-xl cursor-pointer transition-colors hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5451B]"
                             style={{ background: "#FDF6EC" }}
                             aria-label={`Wishlist${wishlistCount > 0 ? `, ${wishlistCount} items` : ""}`}
                         >
@@ -366,7 +369,7 @@ export default function Navbar() {
                         {/* Cart */}
                         <Link
                             href="/cart"
-                            className="relative w-10 h-10 flex items-center justify-center rounded-xl transition-colors hover:bg-orange-50 cursor-pointer"
+                            className="relative w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center rounded-xl transition-colors hover:bg-orange-50 cursor-pointer"
                             style={{ background: "#FDF6EC" }}
                         >
                             <ShoppingCart className="w-5 h-5 text-gray-700" />

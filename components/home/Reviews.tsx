@@ -105,7 +105,7 @@ export default function Reviews() {
                         <h2 className="font-bengali text-[22px] lg:text-3xl font-bold text-gray-900 leading-snug">
                             আমাদের <span style={{ color: "var(--brand-primary)" }}>সন্তুষ্ট গ্রাহকরা</span>
                         </h2>
-                        <p className="text-gray-500 text-xs mt-0.5">Real feedback from real customers</p>
+                        <p className="text-gray-500 text-xs mt-0.5 truncate">সত্যিকারের গ্রাহকদের সত্যিকারের মতামত</p>
                     </div>
                 </div>
             </div>
