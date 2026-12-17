@@ -10,6 +10,10 @@ import MetaPixel from "@/components/shared/MetaPixel";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Meta (Facebook) Business domain verification.
+  other: {
+    "facebook-domain-verification": "bysayionv2kpgzanh4pbpo0n6unml0",
+  },
   title: {
     default: "সুলতান বাজার — রান্নাঘরের বিশ্বস্ত সঙ্গী",
     template: "%s | সুলতান বাজার"
