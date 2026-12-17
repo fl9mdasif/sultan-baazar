@@ -30,8 +30,8 @@ const contactItems = [
     },
     {
         icon: Mail,
-        href: "mailto:asr.globaltrade.bd@gmail.com",
-        content: "asr.globaltrade.bd@gmail.com",
+        href: "mailto:contact@sultanbaazar.com",
+        content: "contact@sultanbaazar.com",
     },
     {
         icon: Clock,

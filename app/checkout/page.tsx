@@ -1,6 +1,7 @@
 ﻿"use client";
 
-import { useState, useMemo, useEffect, Suspense } from "react";
+import { useState, useMemo, useEffect, useRef, Suspense } from "react";
+import { fbTrack, getFbTracking, trackPurchaseOnce } from "@/lib/fbpixel";
 import {
     useGetAddressesQuery,
     useGuestCheckoutMutation,
@@ -426,6 +427,20 @@ function CheckoutPageContent() {
         }, 0);
     }, [checkoutItems]);
 
+    // InitiateCheckout once, as soon as the items for this checkout are known.
+    const initiateCheckoutSent = useRef(false);
+    useEffect(() => {
+        if (initiateCheckoutSent.current || checkoutItems.length === 0 || subtotal <= 0) return;
+        initiateCheckoutSent.current = true;
+        fbTrack("InitiateCheckout", {
+            content_ids: checkoutItems.map((item) => item.product._id),
+            content_type: "product",
+            num_items: checkoutItems.reduce((sum, item) => sum + item.quantity, 0),
+            value: subtotal,
+            currency: "BDT",
+        });
+    }, [checkoutItems, subtotal]);
+
     const activeDistrict = userLoggedIn
         ? (addresses.length === 0
             ? loggedInForm.district
@@ -495,9 +510,11 @@ function CheckoutPageContent() {
                 })),
                 note: "",
                 couponCode: couponCode.trim() || undefined,
+                tracking: getFbTracking(),
             };
 
-            await placeOrder(orderData).unwrap();
+            const placed = await placeOrder(orderData).unwrap();
+            trackPurchaseOnce(placed);
             toast.success("Order placed successfully!");
             setConfirmedTotal(total);
             if (!isDirectBuy) refetchCart();
@@ -569,10 +586,11 @@ function CheckoutPageContent() {
                 })),
                 note: "",
                 couponCode: couponCode.trim() || undefined,
+                tracking: getFbTracking(),
             };
 
-            await placeOrder(orderData).unwrap();
-            // console.log(res1);
+            const placed = await placeOrder(orderData).unwrap();
+            trackPurchaseOnce(placed);
 
             // 5. Clear local cart
             dispatch(clearLocalCart());

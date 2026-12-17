@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { TProduct } from "@/types/common";
 import { useAddToCartMutation } from "@/redux/api/cartApi";
 import { toast } from "sonner";
+import { fbTrack } from "@/lib/fbpixel";
 import { isLoggedIn } from "@/services/auth.services";
 import Link from "next/link";
 import Image from "next/image";
@@ -40,6 +41,16 @@ export default function ProductCard({ product }: { product: TProduct }) {
 
     const inStock = (variant.isAvailable ?? true) && variant.stock > 0;
 
+    const trackAddToCart = () =>
+        fbTrack("AddToCart", {
+            content_ids: [product._id],
+            content_type: "product",
+            content_name: product.name,
+            quantity: 1,
+            value: price,
+            currency: "BDT",
+        });
+
     const handleAddToCart = async (e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
@@ -48,6 +59,7 @@ export default function ProductCard({ product }: { product: TProduct }) {
             // Guest: save to localStorage cart
             setLocalAdding(true);
             dispatch(addItemToLocalCart({ product, variant, quantity: 1 }));
+            trackAddToCart();
             toast.success(`${product.name} কার্টে যোগ হয়েছে!`);
             setTimeout(() => setLocalAdding(false), 600);
             return;
@@ -59,6 +71,7 @@ export default function ProductCard({ product }: { product: TProduct }) {
                 variantId: variant._id,
                 quantity: 1
             }).unwrap();
+            trackAddToCart();
             toast.success(`${product.name} কার্টে যোগ হয়েছে!`);
         } catch (error: unknown) {
             toast.error(getErrorMessage(error, "কার্টে যোগ করা যায়নি"));

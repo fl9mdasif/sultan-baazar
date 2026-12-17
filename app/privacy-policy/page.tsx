@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage() {
                         <p className="text-sm text-gray-500 mb-6">
                             If you have any questions or concerns about our privacy policy, please contact our data protection officer.
                         </p>
-                        <a href="mailto:asr.globaltrade.bd@gmail.com" className="bg-[#B5451B] text-white font-bold px-8 py-3 rounded-full hover:bg-[#9a3915] transition-colors">
+                        <a href="mailto:contact@sultanbaazar.com" className="bg-[#B5451B] text-white font-bold px-8 py-3 rounded-full hover:bg-[#9a3915] transition-colors">
                             Contact Us
                         </a>
                     </div>

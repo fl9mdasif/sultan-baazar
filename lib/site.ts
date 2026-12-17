@@ -10,7 +10,7 @@ export const SITE = {
   tagline: "রান্নাঘরের বিশ্বস্ত সঙ্গী",
   phone: "+8801711229443",
   phoneDisplay: "+880 1711-229443",
-  email: "asr.globaltrade.bd@gmail.com",
+  email: "contact@sultanbaazar.com",
   address: {
     street: "House 26, Road 03, PC Culture Housing Society, Mohammadpur",
     city: "Dhaka",

@@ -11,6 +11,7 @@ import { hydrateWishlist, removeFromWishlist, WishlistItem } from "@/redux/featu
 import { addItemToLocalCart } from "@/redux/features/localCartSlice";
 import { useAddToCartMutation } from "@/redux/api/cartApi";
 import { isLoggedIn } from "@/services/auth.services";
+import { fbTrack } from "@/lib/fbpixel";
 
 function WishlistCard({ item }: { item: WishlistItem }) {
     const dispatch = useAppDispatch();
@@ -19,6 +20,15 @@ function WishlistCard({ item }: { item: WishlistItem }) {
 
     const handleAddToCart = async () => {
         setAdding(true);
+        const trackAddToCart = () =>
+            fbTrack("AddToCart", {
+                content_ids: [item.productId],
+                content_type: "product",
+                content_name: item.name,
+                quantity: 1,
+                value: item.price,
+                currency: "BDT",
+            });
         try {
             if (!isLoggedIn()) {
                 dispatch(addItemToLocalCart({
@@ -26,9 +36,11 @@ function WishlistCard({ item }: { item: WishlistItem }) {
                     variant: { _id: item.variantId, name: item.variantName, price: item.price, stock: 99, isAvailable: true } as never,
                     quantity: 1,
                 }));
+                trackAddToCart();
                 toast.success(`${item.name} added to cart!`);
             } else {
                 await addToCart({ productId: item.productId, variantId: item.variantId, quantity: 1 }).unwrap();
+                trackAddToCart();
                 toast.success(`${item.name} added to cart!`);
             }
         } catch {

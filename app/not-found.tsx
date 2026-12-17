@@ -57,7 +57,7 @@ export default function NotFound() {
                         <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-[#B5451B]">
                             <Mail className="w-5 h-5" />
                         </div>
-                        <p className="text-sm font-medium text-gray-800">asr.globaltrade.bd@gmail.com</p>
+                        <p className="text-sm font-medium text-gray-800">contact@sultanbaazar.com</p>
                     </div>
                     <div className="flex flex-col items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-[#B5451B]">

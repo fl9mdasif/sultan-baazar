@@ -21,7 +21,7 @@ const CONTACT_INFO = [
     {
         icon: <Mail className="w-5 h-5" />,
         title: "Email Us",
-        lines: ["asr.globaltrade.bd@gmail.com"],
+        lines: ["contact@sultanbaazar.com"],
     },
     {
         icon: <Clock className="w-5 h-5" />,

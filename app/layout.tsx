@@ -6,6 +6,7 @@ import Footer from "@/components/shared/Footer";
 import StoreProvider from "@/redux/StoreProvider";
 import { SITE, SITE_URL } from "@/lib/site";
 import { ResponsiveToaster } from "@/components/shared/ResponsiveToaster";
+import MetaPixel from "@/components/shared/MetaPixel";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -126,6 +127,7 @@ export default function RootLayout({
     <html lang="bn" suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
+        <MetaPixel />
         <StoreProvider>
           <Navbar />
           <main className="pb-20 md:pb-0">{children}</main>

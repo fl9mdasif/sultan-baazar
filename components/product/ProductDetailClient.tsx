@@ -1,7 +1,8 @@
 "use client";
 
 import ProductCard from "@/components/shared/ProductCard";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { fbTrack } from "@/lib/fbpixel";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -63,6 +64,22 @@ export default function ProductDetailClient({ idOrSlug, initialProduct }: { idOr
         ?? p?.variants?.find((variant) => variant.isAvailable && variant.stock > 0)
         ?? p?.variants?.[0]
         ?? null;
+
+    // ViewContent once per product (not on every variant change).
+    const viewedProductId = p?._id;
+    const viewedName = p?.name;
+    const viewedPrice = selectedVariant ? (selectedVariant.discountPrice ?? selectedVariant.price) : undefined;
+    useEffect(() => {
+        if (!viewedProductId || viewedPrice === undefined) return;
+        fbTrack("ViewContent", {
+            content_ids: [viewedProductId],
+            content_type: "product",
+            content_name: viewedName,
+            value: viewedPrice,
+            currency: "BDT",
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [viewedProductId]);
 
     if (isLoading) {
         return (
@@ -128,6 +145,16 @@ export default function ProductDetailClient({ idOrSlug, initialProduct }: { idOr
         : 0;
     const inStock = (selectedVariant.isAvailable ?? true) && selectedVariant.stock > 0;
 
+    const trackAddToCart = () =>
+        fbTrack("AddToCart", {
+            content_ids: [p._id],
+            content_type: "product",
+            content_name: p.name,
+            quantity: qty,
+            value: price * qty,
+            currency: "BDT",
+        });
+
     const handleAddToCart = async (redirect = false) => {
         if (!inStock || isAddingToCart) return;
 
@@ -140,6 +167,7 @@ export default function ProductDetailClient({ idOrSlug, initialProduct }: { idOr
         if (!isLoggedIn()) {
             // Guest: save to localStorage
             dispatch(addItemToLocalCart({ product: p, variant: selectedVariant, quantity: qty }));
+            trackAddToCart();
             setAddedToCart(true);
             toast.success("Added to cart!");
             setTimeout(() => setAddedToCart(false), 2000);
@@ -153,6 +181,7 @@ export default function ProductDetailClient({ idOrSlug, initialProduct }: { idOr
                 quantity: qty
             }).unwrap();
 
+            trackAddToCart();
             setAddedToCart(true);
             toast.success("Added to cart!");
             setTimeout(() => setAddedToCart(false), 2000);
