@@ -16,7 +16,7 @@ const CONTACT_INFO = [
     {
         icon: <Phone className="w-5 h-5" />,
         title: "Call Us",
-        lines: ["+880 1711-229443"],
+        lines: ["+880 1746-818461"],
     },
     {
         icon: <Mail className="w-5 h-5" />,
@@ -136,7 +136,7 @@ export default function ContactPage() {
                                 {[
                                     { icon: <Facebook className="w-4 h-4" />, label: "Facebook", href: "https://www.facebook.com/profile.php?id=61581883173632" },
                                     // { icon: <Instagram className="w-4 h-4" />, label: "Instagram", href: "https://www.facebook.com/profile.php?id=61581883173632" },
-                                    { icon: <MessageSquare className="w-4 h-4" />, label: "WhatsApp", href: "https://wa.me/8801711229443" },
+                                    { icon: <MessageSquare className="w-4 h-4" />, label: "WhatsApp", href: "https://wa.me/8801746818461" },
                                 ].map((s) => (
                                     <a key={s.label} href={s.href}
                                         className="w-9 h-9 rounded-full border flex items-center justify-center transition-all hover:text-white"

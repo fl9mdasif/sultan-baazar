@@ -10,7 +10,12 @@ export async function sendContactEmail(formData: {
     const { name, email, phone, subject, message } = formData;
 
     try {
-        const response = await fetch("https://api.useplunk.com/v1/send", {
+        if (!process.env.PLUNK_SECRET_KEY || !process.env.PLUNK_FROM_EMAIL) {
+            console.error("Plunk Error: PLUNK_SECRET_KEY and PLUNK_FROM_EMAIL must both be set");
+            return { success: false, error: "Email service is not configured" };
+        }
+
+        const response = await fetch(`${process.env.PLUNK_API_URL || "https://next-api.useplunk.com"}/v1/send`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -18,6 +23,7 @@ export async function sendContactEmail(formData: {
             },
             body: JSON.stringify({
                 to: process.env.ADMIN_EMAIL,
+                from: { name: process.env.PLUNK_FROM_NAME || "সুলতান বাজার", email: process.env.PLUNK_FROM_EMAIL },
                 subject: `Contact: ${subject || "New Message from Sultan Bazar"}`,
                 body: `
                     <div style="font-family: sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; border: 1px solid #eee; padding: 20px; border-radius: 10px;">

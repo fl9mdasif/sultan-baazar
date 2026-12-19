@@ -12,7 +12,7 @@ const emptyVariant = (): TVariant => ({ name: "", sku: "", price: 0, stock: 0, w
 
 const emptyForm = () => ({
     name: "", slug: "", description: "", category: "", thumbnail: "",
-    tags: "", status: "active" as "active" | "draft" | "archived",
+    tags: "", status: "active" as "active" | "draft" | "archived", freeDelivery: false,
     variants: [emptyVariant()],
 });
 
@@ -349,6 +349,16 @@ export function ProductModal({
                                         <option value="archived">Archived</option>
                                     </select>
                                 </Field>
+                                <div>
+                                    <label htmlFor={id("freeDelivery")} className="flex items-start gap-3 rounded-xl border border-orange-100 bg-orange-50/50 px-4 py-3 cursor-pointer">
+                                        <input id={id("freeDelivery")} type="checkbox" className="mt-1 h-4 w-4 accent-[#B5451B] cursor-pointer"
+                                            checked={form.freeDelivery} onChange={(e) => setField("freeDelivery", e.target.checked)} />
+                                        <span>
+                                            <span className="block text-sm font-bold text-gray-900">Free delivery</span>
+                                            <span className="block text-xs text-gray-500">No delivery charge when every item in the order has this on. If the cart also has a normal product, the usual charge applies.</span>
+                                        </span>
+                                    </label>
+                                </div>
                             </div>
                         </div>
                     </section>

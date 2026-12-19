@@ -187,7 +187,11 @@ function GuestShippingSection({
                                 onChange({ ...form, email: e.target.value })
                             }
                         />
-                        {errors.email && <p className="text-[10px] font-bold text-red-500 mt-1 uppercase px-1">{errors.email}</p>}
+                        {errors.email ? (
+                            <p className="text-[10px] font-bold text-red-500 mt-1 uppercase px-1">{errors.email}</p>
+                        ) : (
+                            <p className="text-[11px] text-gray-500 mt-1 px-1">অর্ডারের বিবরণ ও লগইন তথ্য ইমেইলে পেতে আপনার ইমেইল দিন।</p>
+                        )}
                     </div>
                 </div>
 
@@ -447,7 +451,7 @@ function CheckoutPageContent() {
             : addresses.find((address) => address._id === selectedAddressId)?.district ?? "")
         : guestForm.district;
     const deliveryZones = ((deliveryZonesData as unknown as { data?: typeof deliveryZonesData })?.data ?? deliveryZonesData ?? []);
-    const { isDeliveryAvailable, shippingCharge, total } = useCheckoutPricing(subtotal, activeDistrict, deliveryZones, couponDiscount);
+    const { isDeliveryAvailable, shippingCharge, total } = useCheckoutPricing(subtotal, activeDistrict, deliveryZones, couponDiscount, checkoutItems.length > 0 && checkoutItems.every((item) => item.product.freeDelivery === true));
     const removeCoupon = () => { setCouponCode(""); setCouponDiscount(0); setAppliedCoupon(""); setCouponError(""); };
     const applyCoupon = async () => {
         const code = couponCode.trim();

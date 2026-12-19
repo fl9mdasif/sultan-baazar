@@ -70,7 +70,7 @@ export default function FAQPage() {
                             <a href="/contact" className="bg-white text-[#B5451B] font-bold px-8 py-3 rounded-full hover:bg-orange-50 transition-colors">
                                 Contact Support
                             </a>
-                            <a href="https://wa.me/8801711229443" target="_blank" rel="noopener noreferrer" className="bg-transparent border border-white/40 text-white font-bold px-8 py-3 rounded-full hover:bg-white/10 transition-colors">
+                            <a href="https://wa.me/8801746818461" target="_blank" rel="noopener noreferrer" className="bg-transparent border border-white/40 text-white font-bold px-8 py-3 rounded-full hover:bg-white/10 transition-colors">
                                 Chat on WhatsApp
                             </a>
                         </div>

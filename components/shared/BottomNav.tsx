@@ -10,11 +10,11 @@ import { useGetCartQuery } from "@/redux/api/cartApi";
 import { isLoggedIn } from "@/services/auth.services";
 
 const TABS = [
-    { icon: Home,         label: "হোম",       href: "/" },
-    { icon: LayoutGrid,   label: "শপ", href: "/shop" },
-    { icon: ShoppingCart, label: "কার্ট",      href: "/cart" },
-    { icon: Heart,        label: "উইশলিস্ট",  href: "/wishlist" },
-    { icon: User,         label: "প্রোফাইল",  href: "/dashboard" },
+    { icon: Home,         label: "Home",       href: "/" },
+    { icon: LayoutGrid,   label: "Shop", href: "/shop" },
+    { icon: ShoppingCart, label: "Cart",      href: "/cart" },
+    { icon: Heart,        label: "Wishlist",  href: "/wishlist" },
+    { icon: User,         label: "Profile",  href: "/dashboard" },
 ];
 
 export default function BottomNav() {

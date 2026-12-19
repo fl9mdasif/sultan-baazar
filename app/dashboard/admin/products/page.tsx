@@ -24,7 +24,7 @@ import Image from "next/image";
 
 const emptyVariant = (): TVariant => ({ name: "", sku: "", price: 0, stock: 0, weightUnit: "gm", isAvailable: true });
 
-type ProductForm = { name: string; slug: string; description: string; category: string; thumbnail: string; tags: string; status: "active" | "draft" | "archived"; variants: TVariant[] };
+type ProductForm = { name: string; slug: string; description: string; category: string; thumbnail: string; tags: string; status: "active" | "draft" | "archived"; freeDelivery: boolean; variants: TVariant[] };
 
 const statusColors: Record<string, string> = {
     active: "bg-green-100 text-green-700",
@@ -91,6 +91,7 @@ export default function AdminProductsPage() {
         thumbnail: p.thumbnail,
         tags: (p.tags ?? []).join(", "),
         status: p.status ?? "active",
+        freeDelivery: p.freeDelivery ?? false,
         variants: p.variants.length ? p.variants : [emptyVariant()],
     });
 
@@ -102,6 +103,7 @@ export default function AdminProductsPage() {
         thumbnail: f.thumbnail,
         tags: f.tags ? f.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
         status: f.status,
+        freeDelivery: f.freeDelivery,
         variants: f.variants,
     });
 
@@ -113,6 +115,7 @@ export default function AdminProductsPage() {
         if (original.category !== formPayload.category) changes.category = formPayload.category;
         if (original.thumbnail !== formPayload.thumbnail) changes.thumbnail = formPayload.thumbnail;
         if (original.status !== formPayload.status) changes.status = formPayload.status;
+        if ((original.freeDelivery ?? false) !== formPayload.freeDelivery) changes.freeDelivery = formPayload.freeDelivery;
 
         const originalTags = (original.tags ?? []).join(",");
         const newTags = formPayload.tags.join(",");

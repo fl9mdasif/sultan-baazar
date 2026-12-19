@@ -119,13 +119,13 @@ export default function Navbar() {
                                         style={{ background: "#FDF6EC", borderColor: "#F0E6D3" }}
                                     >
                                         <p
-                                            className="font-bengali text-xl font-bold leading-tight"
+                                            className="text-xl font-bold leading-tight"
                                             style={{ color: "#B5451B" }}
                                         >
-                                            সুলতান বাজার
+                                            Sultan Bazar
                                         </p>
-                                        <p className="font-bengali text-xs text-gray-500 mt-0.5">
-                                            সেরা পণ্য, সেরা দাম
+                                        <p className="text-xs text-gray-500 mt-0.5">
+                                            Best products, best price
                                         </p>
                                     </div>
 

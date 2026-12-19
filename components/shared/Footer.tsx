@@ -25,8 +25,8 @@ const contactItems = [
     },
     {
         icon: Phone,
-        href: "tel:+8801711229443",
-        content: "+880 1711-229443",
+        href: "tel:+8801746818461",
+        content: "+880 1746-818461",
     },
     {
         icon: Mail,
@@ -49,7 +49,7 @@ const socials = [
     {
         icon: MessageSquare,
         label: "WhatsApp",
-        href: "https://wa.me/8801711229443",
+        href: "https://wa.me/8801746818461",
         hoverBg: "#25D366",
     },
 ];

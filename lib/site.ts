@@ -8,8 +8,8 @@ export const SITE = {
   nameEn: "Sultan Bazar",
   legalName: "ASR Global Trade",
   tagline: "রান্নাঘরের বিশ্বস্ত সঙ্গী",
-  phone: "+8801711229443",
-  phoneDisplay: "+880 1711-229443",
+  phone: "+8801746818461",
+  phoneDisplay: "+880 1746-818461",
   email: "contact@sultanbaazar.com",
   address: {
     street: "House 26, Road 03, PC Culture Housing Society, Mohammadpur",
@@ -19,7 +19,7 @@ export const SITE = {
   },
   social: [
     "https://www.facebook.com/profile.php?id=61581883173632",
-    "https://wa.me/8801711229443",
+    "https://wa.me/8801746818461",
   ],
   logo: `${SITE_URL}/assets/logo-bg-removed.webp`,
   ogImage: `${SITE_URL}/assets/og-image.jpg`,

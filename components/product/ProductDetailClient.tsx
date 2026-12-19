@@ -551,6 +551,12 @@ export default function ProductDetailClient({ idOrSlug, initialProduct }: { idOr
                                             </span>
                                         </div>
                                     ) : null}
+                                    {p.freeDelivery ? (
+                                        <div className="flex justify-between items-center border-b border-orange-100 pb-3">
+                                            <span className="text-xs font-bold text-gray-500">ডেলিভারি</span>
+                                            <span className="text-xs font-black text-green-700 text-right">ফ্রি ডেলিভারি</span>
+                                        </div>
+                                    ) : null}
                                     <div className="flex justify-between items-center">
                                         <span className="text-xs font-bold text-gray-500 uppercase">Origin</span>
                                         <span className="text-xs font-black text-gray-900 text-right">Bangladesh</span>

@@ -72,6 +72,7 @@ export interface TProduct {
   reviewCount?: number;
   status?: "active" | "draft" | "archived";
   isFeatured?: boolean;
+  freeDelivery?: boolean;
 }
 
 // ─── Order Types ──────────────────────────────────────────────────────────────

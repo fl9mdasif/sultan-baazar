@@ -51,7 +51,7 @@ export default function NotFound() {
                         <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-[#B5451B]">
                             <Phone className="w-5 h-5" />
                         </div>
-                        <p className="text-sm font-medium text-gray-800">+880 1711-229443</p>
+                        <p className="text-sm font-medium text-gray-800">+880 1746-818461</p>
                     </div>
                     <div className="flex flex-col items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-[#B5451B]">
